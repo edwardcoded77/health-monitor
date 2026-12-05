@@ -21,9 +21,9 @@ function Dashboard() {
         const pageSize = 1
     
 
-    // Fetch readings
+    // Fetch and display readings 
         const fetchReadings = async () => {
-            const { data, error } = await supabase.from('health_readings').select()
+            const { data, error } = await supabase .from('health_readings').select()
             .order('created_at', { ascending: false})
             .range(currentPage * pageSize, (currentPage + 1) * pageSize - 1)
 
@@ -47,7 +47,7 @@ function Dashboard() {
         
         
             
-    // Search readings
+    // Search and filtering readings
         const searchField = async () => {
             const searchValue = searchTerm.trim()
 
@@ -87,6 +87,8 @@ function Dashboard() {
             setSavedReading(loadReadings)
         }
 
+
+
     
         const filterByDate = async () => {
             if (!startDate || !endDate) {
@@ -119,7 +121,7 @@ function Dashboard() {
                     setSavedReading(loadReadings)
                 }
             
-        
+                    // calls fetchReadings() when the page first loads.
                     useEffect(() => {fetchReadings()}, [])
             
                 
@@ -131,16 +133,34 @@ function Dashboard() {
                         setSelectedMeasurement("Blood Sugar")
                         }
                     
-                        const handleDelete = (index) => {
+
+                        // deleting a health reading
+                        const handleDelete = async (index) =>  { 
                             setSavedReading(savedReading.filter((reading, currentIndex) => currentIndex !== index))
+
+                            // Get the selected reading first
+                            const reading = savedReading[index]
+                            console.log(savedReading[index])
+                            
+
+                            // Delete from Supabase
+                            const { error } = await supabase.from('health_readings').delete().eq('id', reading.id)
+
+                            if (error ) {
+                                console.log("Error deleting reading:" , error.message)
+                                return
+                            }
                         }
                 
+                        
+
+
                         const handleEdit = (index) => {
                             setEditingIndex(index)
                             setSelectedMeasurement(savedReading[index].type)
                         }
                 
-                    // Clear search 
+                    // Clear searches
                     const clearFilters = () => {
                         setSearchTerm("")
                         fetchReadings()
@@ -152,10 +172,20 @@ function Dashboard() {
     
     return (
         <main className='app-container'>
-            <header>
+            <header className="app-header">
+                <img
+                    src="/goldora_wordmark.png"
+                    alt="Goldora Health"
+                    className="app-logo"
+                />
+
+                <p><strong>Your daily health readings</strong></p>
+                </header>
+
+            {/* <header>
                 <h1>Health Monitor</h1>
                 <p><strong>Your daily health readings</strong></p>
-            </header>
+            </header> */}
     
             <div className="measurement-section">
                 <h2>Choose a reading to add</h2>
@@ -210,6 +240,8 @@ function Dashboard() {
 			</div>
             </section>         
     
+
+            
             <section className="recent-readings">
                 {/* <h2>Recent Readings</h2> */}
             
