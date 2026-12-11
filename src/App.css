@@ -259,3 +259,354 @@ button:hover {
         flex-direction: column;
     }
 }
+
+
+.auth-container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgb(67, 70, 68);
+    border-radius: 18px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.auth-container h1 {
+    text-align: center;
+    color: #126b54;
+}
+
+.auth-container input {
+    margin-bottom: 15px;
+}
+
+.auth-container button[type="submit"] {
+    width: 100%;
+    background: #126b54;
+    border-color: #126b54;
+}
+
+.auth-toggle {
+    display: inline;
+    width: auto;
+    padding: 5px 10px;
+    margin-left: 5px;
+    border: none;
+    color: #126b54 ;
+    transition: background-color 0.2s ease;
+    background: #126b54 !important;
+    border-color: #126b54 !important;
+}
+
+.error-message {
+    color: #c62828;
+}
+
+.success-message {
+    color: #16803c;
+}
+
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 10px auto;
+    max-width: 1000px;
+    
+}
+
+.user-header button {
+  background: #1F6B4F !important;
+  color: white !important;
+  border-color: #1F6B4F !important;
+}
+
+
+
+
+/* Password input container */
+.auth-container .password-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+/* Password input */
+.auth-container .password-wrapper input {
+    width: 100%;
+    padding-right: 55px !important;
+    margin-bottom: 0;
+}
+
+/* Eye icon button */
+.auth-container .password-wrapper .password-toggle {
+    all: unset;
+
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #64748b;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    z-index: 10;
+}
+
+/* Eye icon appearance */
+.auth-container .password-wrapper .password-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    stroke: currentColor;
+}
+
+/* Hover effect */
+.auth-container .password-wrapper .password-toggle:hover {
+    color: #126b54;
+    background: transparent;
+}
+
+
+.app-header {
+  text-align: center;
+  padding: 20px;
+}
+
+.app-logo {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+
+
+/* Main page background */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  background: #f5f8f6;
+  font-family: Arial, sans-serif;
+}
+
+/* Login card */
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 69, 47, 0.10);
+}
+
+/* Brand section */
+.brand-section {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.auth-logo {
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand-section p {
+  color: #64746b;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Welcome section */
+.welcome-section {
+  margin-bottom: 28px;
+}
+
+.welcome-section h1 {
+  color: #00452f;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  color: #64746b;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Form fields */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #26332d;
+  font-weight: 600;
+  margin-bottom: 9px;
+  font-size: 15px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5ded8;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #006b45;
+  box-shadow: 0 0 0 3px rgba(0, 107, 69, 0.12);
+}
+
+/* Password field */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 75px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #006b45;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Forgot password */
+.forgot-password {
+  text-align: right;
+  margin-top: -7px;
+  margin-bottom: 22px;
+}
+
+.forgot-password button {
+  background: none;
+  border: none;
+  color: #006b45;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Sign-in button */
+.login-button {
+  width: 100%;
+  padding: 15px;
+  background: #006b45;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-button:hover {
+  background: #00452f;
+}
+
+/* Sign-up section */
+.signup-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.signup-section p {
+  color: #64746b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.signup-button {
+  padding: 9px 16px;
+  background: #ffffff;
+  color: #006b45;
+  border: 1px solid #006b45;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup-button:hover {
+  background: #eaf4ee;
+}
+
+/* Footer */
+.auth-footer {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #edf1ee;
+  padding-top: 18px;
+}
+
+.auth-footer p {
+  color: #a17c20;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-logo {
+    width: 210px;
+  }
+
+  .welcome-section h1 {
+    font-size: 25px;
+  }
+}
+
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.forgot-password a {
+    color: #08765f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}

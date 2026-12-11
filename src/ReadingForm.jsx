@@ -32,7 +32,7 @@ function ReadingForm({ savedReading, setSavedReading , editingIndex, setEditingI
         
                 setError("")
                 
-                // Supabase UPDATE
+                // UPDATE existing reading
                 if (editingIndex !== null) {
                 const databaseId = savedReading[editingIndex].id
 
