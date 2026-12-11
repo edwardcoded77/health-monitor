@@ -179,7 +179,6 @@ function ResetPassword() {
                     Request another reset link
                 </Link>
             )}
-
         </main>
     )
 }
